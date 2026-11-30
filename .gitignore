@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+
+# Python cache and build files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+chroma_db/
+# Web app
+web/node_modules/
+
+# Local secrets
+.env
+
+# Local databases and build outputs
+*.db
+*.sqlite3
+web/dist/
+coverage/
