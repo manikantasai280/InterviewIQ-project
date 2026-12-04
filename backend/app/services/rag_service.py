@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from langchain_chroma import Chroma
@@ -8,7 +9,11 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from backend.app.core.config import settings
 
 # Vector data lives in InterviewIQ/chroma_db (ignored by Git)
-CHROMA_DIR = str(Path(__file__).resolve().parents[3] / "chroma_db")
+
+CHROMA_DIR = os.getenv(
+    "CHROMA_DIR",
+    str(Path(__file__).resolve().parents[3] / "chroma_db")
+)
 
 
 def _vector_store() -> Chroma:
